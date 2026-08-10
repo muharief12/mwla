@@ -12,6 +12,14 @@ class Assessment extends Model
     protected $table = 'assessments';
     protected $guarded = ['id'];
 
+    /**
+     * Menggunakan kolom 'code' sebagai Route Key bawaan Eloquent
+     */
+    public function getRouteKeyName(): string
+    {
+        return 'code';
+    }
+
     public function rating_scores()
     {
         return $this->hasMany(RatingScore::class, 'assessment_id');

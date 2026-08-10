@@ -44,6 +44,9 @@ class AssessmentResource extends Resource
         ];
     }
 
+    // Tambahkan properti ini agar Filament membaca kolom 'code' sebagai kunci rute
+    protected static ?string $recordRouteKeyName = 'code';
+
     public static function getPages(): array
     {
         return [

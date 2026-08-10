@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Assessments\Schemas;
 
 use App\Models\Member;
+use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Slider;
@@ -35,10 +36,12 @@ class AssessmentForm
                             //     ->label('Judul / Nama Tugas')
                             //     ->placeholder('Contoh: Evaluasi Modul Practicum 1')
                             //     ->required(),
+                            Hidden::make('code')
+                                ->default(fn() => 'AS' . rand(1000, 9999)),
                             Select::make('member_id')
-                                ->label('Nama')
-                                ->relationship('member', 'id', modifyQueryUsing: fn($query) => $query->with('student'))
-                                ->getOptionLabelFromRecordUsing(fn($record) => $record->student->name ?? '-')
+                                ->label('Mata Kuliah')
+                                ->relationship('member', 'id', modifyQueryUsing: fn($query) => $query->with('student', 'course'))
+                                ->getOptionLabelFromRecordUsing(fn($record) => $record->student->name . ' - ' . $record->course->title . ' - ' . $record->course->year_period . ' - ' . $record->course->semester ?? '-')
                                 ->default(function () {
                                     // Mencari ID Member yang memiliki student_id = ID User yang sedang login
                                     return Member::where('student_id', Auth::id())->value('id');

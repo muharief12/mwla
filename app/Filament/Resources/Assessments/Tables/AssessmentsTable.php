@@ -11,12 +11,18 @@ use Filament\Tables\Table;
 
 class AssessmentsTable
 {
+    // WAJIB: Memberi tahu Filament untuk menggunakan kolom 'code' sebagai pengganti 'id' di URL
+    protected static ?string $recordRouteKeyName = 'code';
+
+
     public static function configure(Table $table): Table
     {
         return $table
             ->columns([
-                TextColumn::make('member_id')
-                    ->numeric()
+
+                TextColumn::make('code')
+                    ->sortable(),
+                TextColumn::make('member.course.title')
                     ->sortable(),
                 TextColumn::make('purpose')
                     ->searchable(),

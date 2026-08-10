@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('assessments', function (Blueprint $table) {
             $table->id();
+            $table->string('code')->nullable();
             $table->foreignId('member_id')->constrained('members')->cascadeOnDelete()->cascadeOnUpdate();
             $table->string('purpose')->nullable();
             $table->timestamps();
