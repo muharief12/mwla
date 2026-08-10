@@ -11,6 +11,8 @@ use Filament\Forms\Components\Slider\Enums\PipsMode;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Components\Wizard;
 use Filament\Schemas\Schema;
 use Illuminate\Support\Facades\Auth;
@@ -40,11 +42,22 @@ class AssessmentForm
                                 ->default(fn() => 'AS' . rand(1000, 9999)),
                             Select::make('member_id')
                                 ->label('Mata Kuliah')
-                                ->relationship('member', 'id', modifyQueryUsing: fn($query) => $query->with('student', 'course'))
+                                ->relationship('member', 'id', modifyQueryUsing: fn($query) => $query->with('student', 'course')->where('student_id', Auth::user()->id))
                                 ->getOptionLabelFromRecordUsing(fn($record) => $record->student->name . ' - ' . $record->course->title . ' - ' . $record->course->year_period . ' - ' . $record->course->semester ?? '-')
-                                ->default(function () {
-                                    // Mencari ID Member yang memiliki student_id = ID User yang sedang login
-                                    return Member::where('student_id', Auth::id())->value('id');
+                                // ->default(function () {
+                                //     // Mencari ID Member yang memiliki student_id = ID User yang sedang login
+                                //     return Member::where('student_id', Auth::id())->value('id');
+                                // })
+                                ->live()
+                                ->afterStateUpdated(function ($state, Set $set) {
+                                    if (! $state) {
+                                        $set('selected_course_title', 'Mata Kuliah');
+                                        return;
+                                    }
+
+                                    // Simpan judul course langsung ke dalam state form
+                                    $title = Member::with('course')->find($state)?->course?->title ?? 'Mata Kuliah';
+                                    $set('selected_course_title', $title);
                                 })
                                 ->required(),
                             Select::make('purpose')
@@ -82,7 +95,8 @@ class AssessmentForm
                             Grid::make(2)->schema([
                                 Slider::make('ratings.MD')
                                     ->label('Mental Demand (Kebutuhan Mental)')
-                                    ->helperText('Seberapa besar aktivitas mental dan perseptual yang Anda butuhkan dalam menjalani perkuliahan Analisis Kelayakan Industri ?')
+                                    // ->helperText('Seberapa besar aktivitas mental dan perseptual yang Anda butuhkan dalam menjalani perkuliahan Analisis Kelayakan Industri ?')
+                                    ->helperText(fn(Get $get) => "Seberapa besar aktivitas mental yang Anda butuhkan dalam perkuliahan " . ($get('selected_course_title') ?? 'Mata Kuliah') . " ?")
                                     ->range(minValue: 0, maxValue: 100)
                                     ->pips(
                                         PipsMode::Steps,
@@ -92,7 +106,8 @@ class AssessmentForm
 
                                 Slider::make('ratings.PD')
                                     ->label('Physical Demand (Kebutuhan Fisik)')
-                                    ->helperText('Seberapa besar aktivitas fisik yang Anda butuhkan dalam menjalani perkuliahan Analisis Kelayakan Industri ?')
+                                    // ->helperText('Seberapa besar aktivitas fisik yang Anda butuhkan dalam menjalani perkuliahan Analisis Kelayakan Industri ?')
+                                    ->helperText(fn(Get $get) => "Seberapa besar aktivitas fisik yang Anda butuhkan dalam menjalani perkuliahan " . ($get('selected_course_title') ?? 'Mata Kuliah') . " ?")
                                     ->range(minValue: 0, maxValue: 100)
                                     ->pips(
                                         PipsMode::Steps,
@@ -102,7 +117,8 @@ class AssessmentForm
 
                                 Slider::make('ratings.TD')
                                     ->label('Temporal Demand (Kebutuhan Waktu)')
-                                    ->helperText('Seberapa besar tekanan waktu yang Anda rasakan dalam menjalani perkuliahan Analisis Kelayakan Industri ?')
+                                    // ->helperText('Seberapa besar tekanan waktu yang Anda rasakan dalam menjalani perkuliahan Analisis Kelayakan Industri ?')
+                                    ->helperText(fn(Get $get) => "Seberapa besar tekanan waktu yang Anda rasakan dalam menjalani perkuliahan " . ($get('selected_course_title') ?? 'Mata Kuliah') . " ?")
                                     ->range(minValue: 0, maxValue: 100)
                                     ->pips(
                                         PipsMode::Steps,
@@ -112,7 +128,8 @@ class AssessmentForm
 
                                 Slider::make('ratings.OP')
                                     ->label('Performance (Performansi Kerja)')
-                                    ->helperText('Seberapa berhasil Anda mencapai target belajar dalam menjalani perkuliahan Analisis Kelayakan Industri ?')
+                                    // ->helperText('Seberapa berhasil Anda mencapai target belajar dalam menjalani perkuliahan Analisis Kelayakan Industri ?')
+                                    ->helperText(fn(Get $get) =>  'Seberapa berhasil Anda mencapai target belajar dalam menjalani perkuliahan ' . ($get('selected_course_title') ?? 'Mata Kuliah') . ' ?')
                                     ->range(minValue: 0, maxValue: 100)
                                     ->pips(
                                         PipsMode::Steps,
@@ -122,7 +139,7 @@ class AssessmentForm
 
                                 Slider::make('ratings.EF')
                                     ->label('Effort (Usaha)')
-                                    ->helperText('Seberapa keras Anda belajar dalam menjalani perkuliahan Analisis Kelayakan Industri secara mental dan fisik?')
+                                    ->helperText(fn(Get $get) => 'Seberapa keras Anda belajar dalam menjalani perkuliahan ' . ($get('selected_course_title') ?? 'Mata Kuliah') . ' secara mental dan fisik?')
                                     ->range(minValue: 0, maxValue: 100)
                                     ->pips(
                                         PipsMode::Steps,
@@ -132,7 +149,7 @@ class AssessmentForm
 
                                 Slider::make('ratings.FR')
                                     ->label('Frustration (Tingkat Frustrasi)')
-                                    ->helperText('Seberapa tidak aman, putus asa, atau terganggu yang Anda rasakan dalam menjalani perkuliahan Analisis Kelayakan Industri?')
+                                    ->helperText(fn(Get $get) => 'Seberapa tidak aman, putus asa, atau terganggu yang Anda rasakan dalam menjalani perkuliahan ' . ($get('selected_course_title') ?? 'Mata Kuliah') . ' ?')
                                     ->range(minValue: 0, maxValue: 100)
                                     ->pips(
                                         PipsMode::Steps,
