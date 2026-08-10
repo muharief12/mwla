@@ -13,6 +13,7 @@ use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Wizard;
 use Filament\Schemas\Schema;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\HtmlString;
 
@@ -40,7 +41,7 @@ class AssessmentForm
                                 ->default(fn() => 'AS' . rand(1000, 9999)),
                             Select::make('member_id')
                                 ->label('Mata Kuliah')
-                                ->relationship('member', 'id', modifyQueryUsing: fn($query) => $query->with('student', 'course'))
+                                ->relationship('member', 'id', modifyQueryUsing: fn($query) => $query->with('student', 'course')->where('student_id', Auth::user()->id))
                                 ->getOptionLabelFromRecordUsing(fn($record) => $record->student->name . ' - ' . $record->course->title . ' - ' . $record->course->year_period . ' - ' . $record->course->semester ?? '-')
                                 ->default(function () {
                                     // Mencari ID Member yang memiliki student_id = ID User yang sedang login
@@ -50,8 +51,21 @@ class AssessmentForm
                             Select::make('purpose')
                                 ->label('Tujuan Penilaian')
                                 ->options([
-                                    'perkuliahan' => 'Perkuliahan',
+                                    'perkuliahan_1' => 'Perkuliahan 1',
+                                    'perkuliahan_2' => 'Perkuliahan 2',
+                                    'perkuliahan_3' => 'Perkuliahan 3',
+                                    'perkuliahan_4' => 'Perkuliahan 4',
+                                    'perkuliahan_5' => 'Perkuliahan 5',
+                                    'perkuliahan_6' => 'Perkuliahan 6',
+                                    'perkuliahan_7' => 'Perkuliahan 7',
                                     'UTS' => 'UTS',
+                                    'perkuliahan_8' => 'Perkuliahan 8',
+                                    'perkuliahan_9' => 'Perkuliahan 9',
+                                    'perkuliahan_10' => 'Perkuliahan 10',
+                                    'perkuliahan_11' => 'Perkuliahan 11',
+                                    'perkuliahan_12' => 'Perkuliahan 12',
+                                    'perkuliahan_13' => 'Perkuliahan 13',
+                                    'perkuliahan_14' => 'Perkuliahan 14',
                                     'UAS' => 'UAS',
                                 ])
                                 ->default('perkuliahan'),
