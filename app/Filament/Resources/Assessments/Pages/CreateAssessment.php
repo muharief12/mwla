@@ -16,6 +16,7 @@ class CreateAssessment extends CreateRecord
         $assessment = static::getModel()::create([
             'member_id' => $data['member_id'],
             'purpose'     => $data['purpose'],
+            'code'      => $data['code'] ?? ('AS' . rand(1000, 9999)),
         ]);
 
         // 2. Simpan 15 Pasang Weight Comparisons
