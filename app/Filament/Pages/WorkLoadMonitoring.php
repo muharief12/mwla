@@ -20,9 +20,9 @@ class WorkLoadMonitoring extends Page
     protected string $view = 'filament.pages.work-load-monitoring';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::ArrowTrendingUp;
-    protected static ?string $navigationLabel = 'Beban Kerja Mental Mahasiswa';
+    protected static ?string $navigationLabel = 'Beban Mental Belajar Mahasiswa';
     protected static ?int $navigationSort = 2;
-    protected static ?string $title = 'Monitoring Beban Kerja Mental Mahasiswa';
+    protected static ?string $title = 'Monitoring Beban Mental Belajar Mahasiswa';
 
     use HasFiltersForm;
 

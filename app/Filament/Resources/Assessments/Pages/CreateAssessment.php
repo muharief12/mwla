@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Assessments\Pages;
 
 use App\Filament\Resources\Assessments\AssessmentResource;
+use Filament\Notifications\Notification;
 use Filament\Resources\Pages\CreateRecord;
 use Illuminate\Database\Eloquent\Model;
 
@@ -65,6 +66,15 @@ class CreateAssessment extends CreateRecord
             'wl_category' => $category,
         ]);
 
-        return $assessment;
+        return $assessment->refresh();
+    }
+
+    protected function getCreatedNotification(): ?Notification
+    {
+        return Notification::make()
+            ->success()
+            ->title('Selamat!')
+            ->body('Data assessment telah berhasil disimpan.')
+            ->duration(5000);
     }
 }

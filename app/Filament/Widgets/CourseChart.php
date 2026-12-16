@@ -6,7 +6,7 @@ use Filament\Widgets\ChartWidget;
 
 class CourseChart extends ChartWidget
 {
-    protected ?string $heading = 'Course Chart';
+    protected ?string $heading = 'Beban Belajar Matkul Dominan';
 
     protected function getData(): array
     {

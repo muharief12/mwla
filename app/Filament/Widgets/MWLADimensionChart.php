@@ -6,7 +6,7 @@ use Filament\Widgets\ChartWidget;
 
 class MWLADimensionChart extends ChartWidget
 {
-    protected ?string $heading = 'M W L A Dimension Chart';
+    protected ?string $heading = 'Dimensi Beban Belajar Dominan';
 
     protected function getData(): array
     {

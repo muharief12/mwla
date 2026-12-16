@@ -31,8 +31,10 @@ class StudentPanelProvider extends PanelProvider
                 'primary' => Color::Red,
             ])
             ->login()
+            ->font('Poppins')
             ->brandName('MWLA V01')
-            ->brandLogo(url('/logo/logo_UNMAHA.png'))
+            ->brandLogo(asset('/logo/logo_UNMAHA.png'))
+            ->favicon(asset('/logo/logo_UNMAHA.png'))
             ->brandLogoHeight('80px')
             ->discoverResources(in: app_path('Filament/Student/Resources'), for: 'App\Filament\Student\Resources')
             ->discoverPages(in: app_path('Filament/Student/Pages'), for: 'App\Filament\Student\Pages')

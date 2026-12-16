@@ -5,6 +5,7 @@ namespace App\Filament\Student\Resources\Assessments\Pages;
 use App\Filament\Student\Resources\Assessments\AssessmentResource;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\ViewAction;
+use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 
 class EditAssessment extends EditRecord
@@ -100,6 +101,15 @@ class EditAssessment extends EditRecord
             ]
         );
 
-        return $record;
+        return $record->refresh();
+    }
+
+    protected function getCreatedNotification(): ?Notification
+    {
+        return Notification::make()
+            ->success()
+            ->title('Selamat!')
+            ->body('Data assessment telah berhasil diperbarui.')
+            ->duration(5000);
     }
 }

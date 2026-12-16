@@ -15,7 +15,7 @@ class CoursesTable
     {
         return $table
             ->columns([
-                TextColumn::make('lecture_id')
+                TextColumn::make('lecture.name')
                     ->numeric()
                     ->sortable(),
                 TextColumn::make('title')

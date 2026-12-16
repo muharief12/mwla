@@ -28,8 +28,12 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->path('admin')
+            ->font('Poppins')
             ->login()
-            ->registration(CustomRegister::class)
+            // ->registration(CustomRegister::class)
+            ->brandLogo(asset('/logo/logo_UNMAHA.png'))
+            ->favicon(asset('/logo/logo_UNMAHA.png'))
+            ->brandLogoHeight('80px')
             ->colors([
                 'primary' => Color::Blue,
             ])
