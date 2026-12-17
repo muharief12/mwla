@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="R1tkPz5CF0Xb-bd3fgUac5rBqP7PEqy86dF_PnJ3gBg" />
     <title>MWLA — Penilaian Beban Mental Belajar Mahasiswa</title>
 
     <!-- Font Inter (Standar Filament) -->
