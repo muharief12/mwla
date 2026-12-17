@@ -33,14 +33,14 @@
 
     {{-- Open Graph (Tampilan saat tautan dibagikan ke WhatsApp, LinkedIn, Facebook) --}}
     <meta property="og:type" content="website">
-    <meta property="og:title" content="MWLA - Sistem Evaluasi Beban Kerja Mental Mahasiswa (NASA-TLX)">
+    <meta property="og:title" content="MWLA - Sistem Evaluasi Beban Kerja Mental Mahasiswa (NASA-TLX) oleh S1 Teknik Industri UNMAHA">
     <meta property="og:description" content="Evaluasi proses pembelajaran berkelanjutan melalui pengukuran beban kerja mental mahasiswa secara spesifik menggunakan metode NASA-TLX.">
     <meta property="og:url" content="{{ url('/') }}">
     <meta property="og:image" content="{{ asset('logo/ODF.jpg') }}">
 
     {{-- Twitter / X Card --}}
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="MWLA - Sistem Evaluasi Beban Kerja Mental Mahasiswa (NASA-TLX)">
+    <meta name="twitter:title" content="MWLA - Sistem Evaluasi Beban Kerja Mental Mahasiswa (NASA-TLX) oleh S1 Teknik Industri UNMAHA">
     <meta name="twitter:description" content="Evaluasi proses pembelajaran berkelanjutan melalui pengukuran beban kerja mental mahasiswa secara spesifik menggunakan metode NASA-TLX.">
     <meta name="twitter:image" content="{{ asset('logo/ODF.jpg') }}">
 </head>
