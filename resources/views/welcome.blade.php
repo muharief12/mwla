@@ -9,7 +9,7 @@
     <!-- Font Poppins (Standar Filament) -->
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=poppins:400,500,600,700,800&display=swap" rel="stylesheet" />
-    <link rel="icon" type="image/png" href="{{ asset('/logo/logo_UNMAHA.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('/logo/ODF.jpg') }}">
 
     <!-- Tailwind CSS CDN untuk merender palet warna bawaan Filament -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -27,7 +27,7 @@
     {{-- Title & Meta Description --}}
     {{-- Title & Meta Description --}}
     <title>MWLA - Sistem Evaluasi Beban Kerja Mental Mahasiswa (NASA-TLX)</title>
-    <meta name="description" content="Sistem evaluasi proses pembelajaran berkelanjutan dan pengukuran beban kerja mental mahasiswa berbasis metode NASA-TLX dikembangkan oleh S1 Teknik Industri UNMAHA.">
+    <meta name="description" content="Sistem evaluasi proses pembelajaran berkelanjutan melalui pengukuran beban kerja mental mahasiswa berbasis metode NASA-TLX dikembangkan oleh S1 Teknik Industri UNMAHA.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="{{ url('/') }}">
 
@@ -36,13 +36,13 @@
     <meta property="og:title" content="MWLA - Sistem Evaluasi Beban Kerja Mental Mahasiswa (NASA-TLX)">
     <meta property="og:description" content="Evaluasi proses pembelajaran berkelanjutan melalui pengukuran beban kerja mental mahasiswa secara spesifik menggunakan metode NASA-TLX.">
     <meta property="og:url" content="{{ url('/') }}">
-    <meta property="og:image" content="{{ asset('images/og-preview.jpg') }}">
+    <meta property="og:image" content="{{ asset('logo/ODF.jpg') }}">
 
     {{-- Twitter / X Card --}}
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="MWLA - Sistem Evaluasi Beban Kerja Mental Mahasiswa (NASA-TLX)">
     <meta name="twitter:description" content="Evaluasi proses pembelajaran berkelanjutan melalui pengukuran beban kerja mental mahasiswa secara spesifik menggunakan metode NASA-TLX.">
-    <meta name="twitter:image" content="{{ asset('images/og-preview.jpg') }}">
+    <meta name="twitter:image" content="{{ asset('logo/ODF.jpg') }}">
 </head>
 <body class="bg-white text-gray-950 antialiased selection:bg-blue-100 selection:text-blue-900 min-h-screen flex flex-col justify-between">
 

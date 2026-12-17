@@ -32,7 +32,7 @@ class AdminPanelProvider extends PanelProvider
             ->login()
             // ->registration(CustomRegister::class)
             ->brandLogo(asset('/logo/logo_UNMAHA.png'))
-            ->favicon(asset('/logo/logo_UNMAHA.png'))
+            ->favicon(asset('/logo/ODF.jpg'))
             ->brandLogoHeight('80px')
             ->colors([
                 'primary' => Color::Blue,
