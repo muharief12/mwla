@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MWLA — Mental Workload Assessment (NASA-TLX)</title>
+    <title>MWLA — Penilaian Beban Mental Belajar Mahasiswa</title>
 
     <!-- Font Inter (Standar Filament) -->
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=poppins:400,500,600,700,800&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="{{ asset('/logo/logo_UNMAHA.png') }}">
 
     <!-- Tailwind CSS CDN untuk merender palet warna bawaan Filament -->
     <script src="https://cdn.tailwindcss.com"></script>

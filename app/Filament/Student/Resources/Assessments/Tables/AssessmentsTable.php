@@ -26,6 +26,7 @@ class AssessmentsTable
             })
             ->columns([
                 TextColumn::make('code')
+                    ->label('Kode')
                     ->sortable(),
                 TextColumn::make('member.course.title')
                     ->label('Mata Kuliah')

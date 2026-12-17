@@ -31,7 +31,7 @@ class AssessmentInfolist
                             ->label('Tanggal Penilaian')
                             ->dateTime('d M Y, H:i'),
                         TextEntry::make('result.wl_category')
-                            ->label('Kategori Beban Kerja')
+                            ->label('Kategori Beban Mental Mahasiswa')
                             ->badge()
                             ->color(fn(string $state): string => match ($state) {
                                 'Rendah' => 'success',
@@ -39,7 +39,7 @@ class AssessmentInfolist
                                 'Tinggi' => 'danger',
                                 default  => 'gray',
                             }),
-                    ])->columns(2),
+                    ])->columns(1),
 
                 // SECTION 2: MATRIKS DETAIL KALKULASI NASA-TLX
                 Section::make('Rincian Matriks Perhitungan NASA-TLX')

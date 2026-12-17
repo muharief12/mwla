@@ -61,7 +61,7 @@ class User extends Authenticatable implements FilamentUser
     {
         return match ($panel->getId()) {
             'student' => $this->role === 'mahasiswa',
-            'admin' => in_array($this->role, ['dosen']),
+            'admin' => in_array($this->role, ['dosen', 'kaprodi']),
             default => false,
         };
     }

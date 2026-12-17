@@ -8,21 +8,37 @@ use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Database\Query\Builder;
+use Illuminate\Support\Facades\Auth;
 
 class CoursesTable
 {
     public static function configure(Table $table): Table
     {
         return $table
+            ->modifyQueryUsing(function (Builder $query) {
+                $user = Auth::user();
+                if ($user->role === 'dosen') {
+                    $query->whereHas('user', function (Builder $q) use ($user) {
+                        $q->where('lecture_id', $user->id);
+                    });
+                }
+            })
             ->columns([
                 TextColumn::make('lecture.name')
-                    ->numeric()
+                    ->label('Nama Dosen')
                     ->sortable(),
                 TextColumn::make('title')
+                    ->label('Mata kuliah')
                     ->searchable(),
-                TextColumn::make('year_period'),
+                TextColumn::make('year_period')
+                    ->label('Periode TA'),
                 TextColumn::make('semester')
-                    ->badge(),
+                    ->badge()
+                    ->color(fn(string $state) => match ($state) {
+                        'ganjil' => 'success',
+                        'genap' => 'info',
+                    }),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

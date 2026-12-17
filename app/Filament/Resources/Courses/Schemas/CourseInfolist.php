@@ -11,14 +11,26 @@ class CourseInfolist
     {
         return $schema
             ->components([
-                TextEntry::make('lecture_id')
-                    ->numeric(),
-                TextEntry::make('title'),
+                TextEntry::make('lecture.name')
+                    ->label('Nama Dosen'),
+                TextEntry::make('title')
+                    ->label('Mata Kuliah'),
                 TextEntry::make('desc')
-                    ->columnSpanFull(),
-                TextEntry::make('year_period'),
+                    ->label('Deskripsi'),
+                TextEntry::make('status')
+                    ->badge()
+                    ->color(fn(string $state) => match ($state) {
+                        'aktif' => 'success',
+                        'selesai' => 'danger',
+                    }),
+                TextEntry::make('year_period')
+                    ->label('Periode TA'),
                 TextEntry::make('semester')
-                    ->badge(),
+                    ->badge()
+                    ->color(fn(string $state) => match ($state) {
+                        'ganjil' => 'success',
+                        'genap' => 'info',
+                    }),
                 TextEntry::make('created_at')
                     ->dateTime()
                     ->placeholder('-'),

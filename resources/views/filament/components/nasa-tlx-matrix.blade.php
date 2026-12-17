@@ -14,14 +14,14 @@ $labels = [
 ];
 @endphp
 
-<div class="overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-700">
+<div class="overflow-x-auto text-center rounded-lg border border-gray-200 dark:border-gray-700">
     <table class="w-full text-sm text-gray-500 dark:text-gray-400">
         <thead class="bg-gray-50 text-xs uppercase text-gray-700 dark:bg-gray-800 dark:text-gray-300">
             <tr>
                 <th scope="col" class="px-6 py-3">Dimensi NASA-TLX</th>
                 <th scope="col" class="px-6 py-3 text-center">Bobot (W)</th>
                 <th scope="col" class="px-6 py-3 text-center">Rating (R)</th>
-                <th scope="col" class="px-6 py-3 text-right">Produk (W × R)</th>
+                <th scope="col" class="px-6 py-3 text-right">Produk <br> (W × R)</th>
             </tr>
         </thead>
         <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
@@ -30,7 +30,7 @@ $labels = [
                 <td class="px-6 py-4 font-medium text-gray-900 dark:text-white">
                     {{ $labels[$dim] ?? $dim }}
                 </td>
-                <td class="px-6 py-4 text-center">{{ $data['weight'] }}</td>
+                <td class="px-6 py-4 items-center text-base">{{ $data['weight'] }}</td>
                 <td class="px-6 py-4 text-center">{{ number_format($data['raw_score'], 0) }}</td>
                 <td class="px-6 py-4 text-right font-mono font-semibold text-gray-900 dark:text-white">
                     {{ number_format($data['product'], 0) }}
@@ -42,7 +42,7 @@ $labels = [
             <tr>
                 <th scope="row" class="px-6 py-3 text-base">Total</th>
                 <td class="px-6 py-3 text-center text-base">15</td>
-                <td class="px-6 py-3 text-center">—</td>
+                <td class="px-6 py-3 text-center">-</td>
                 <td class="px-6 py-3 text-right font-mono text-base">
                     {{ number_format($result?->total_weight_score ?? 0, 0) }}
                 </td>

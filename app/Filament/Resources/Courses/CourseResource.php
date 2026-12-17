@@ -16,6 +16,8 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\Auth;
 
 class CourseResource extends Resource
 {
@@ -53,5 +55,24 @@ class CourseResource extends Resource
             'view' => ViewCourse::route('/{record}'),
             'edit' => EditCourse::route('/{record}/edit'),
         ];
+    }
+
+    public static function getEloquentQuery(): Builder
+    {
+        $user = Auth::user();
+        $query = parent::getEloquentQuery()->with(['lecture', 'members.student']);
+
+        if ($user?->role === 'dosen') {
+            return $query->where('lecture_id', Auth::id());
+        } elseif ($user?->role === 'mahasiswa') {
+            return $query->whereHas('members', function ($q) use ($user) {
+                return $q->where('student_id', $user->id);
+            });
+        } elseif ($user?->role === 'kaprodi') {
+            return $query;
+        }
+
+        // Keamanan utk role diluar array yg telah ditentukan agar tidak bisa akses data sembarangan
+        return $query->whereRaw('1 = 0');
     }
 }

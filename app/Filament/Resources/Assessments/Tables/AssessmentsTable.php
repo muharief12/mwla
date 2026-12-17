@@ -8,6 +8,8 @@ use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Database\Query\Builder;
+use Illuminate\Support\Facades\Auth;
 
 class AssessmentsTable
 {
@@ -18,13 +20,25 @@ class AssessmentsTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->modifyQueryUsing(function (Builder $query) {
+                $user = Auth::user();
+                if ($user->role === 'dosen') {
+                    $query->whereHas('member.course.lecture', function (Builder $q) use ($user) {
+                        $q->where('lecture_id', $user->id);
+                    });
+                }
+            })
             ->columns([
-
                 TextColumn::make('code')
+                    ->label('kode')
                     ->sortable(),
                 TextColumn::make('member.course.title')
+                    ->label('Mata Kuliah')
+                    ->searchable()
                     ->sortable(),
                 TextColumn::make('purpose')
+                    ->searchable()
+                    ->label('Tujuan Penilaian')
                     ->searchable(),
                 TextColumn::make('created_at')
                     ->dateTime()
