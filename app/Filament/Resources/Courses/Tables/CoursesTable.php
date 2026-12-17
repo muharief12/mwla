@@ -8,7 +8,7 @@ use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
-use Illuminate\Database\Query\Builder;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
 
 class CoursesTable
@@ -19,7 +19,7 @@ class CoursesTable
             ->modifyQueryUsing(function (Builder $query) {
                 $user = Auth::user();
                 if ($user->role === 'dosen') {
-                    $query->whereHas('user', function (Builder $q) use ($user) {
+                    $query->whereHas('lecture', function (Builder $q) use ($user) {
                         $q->where('lecture_id', $user->id);
                     });
                 }
