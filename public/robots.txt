@@ -1,2 +1,8 @@
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /student
+Disallow: /student/
+
+Sitemap: https://mwla.marisatek.my.id/sitemap.xml

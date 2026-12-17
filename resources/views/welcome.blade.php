@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google-site-verification" content="R1tkPz5CF0Xb-bd3fgUac5rBqP7PEqy86dF_PnJ3gBg" />
+    {{-- <meta name="google-site-verification" content="R1tkPz5CF0Xb-bd3fgUac5rBqP7PEqy86dF_PnJ3gBg" /> --}}
     <title>MWLA — Penilaian Beban Mental Belajar Mahasiswa</title>
 
-    <!-- Font Inter (Standar Filament) -->
+    <!-- Font Poppins (Standar Filament) -->
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=poppins:400,500,600,700,800&display=swap" rel="stylesheet" />
     <link rel="icon" type="image/png" href="{{ asset('/logo/logo_UNMAHA.png') }}">
@@ -24,6 +24,25 @@
             }
         }
     </script>
+    {{-- Title & Meta Description --}}
+    {{-- Title & Meta Description --}}
+    <title>MWLA - Sistem Evaluasi Beban Kerja Mental Mahasiswa (NASA-TLX)</title>
+    <meta name="description" content="Sistem evaluasi proses pembelajaran berkelanjutan dan pengukuran beban kerja mental mahasiswa berbasis metode NASA-TLX dikembangkan oleh S1 Teknik Industri UNMAHA.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="{{ url('/') }}">
+
+    {{-- Open Graph (Tampilan saat tautan dibagikan ke WhatsApp, LinkedIn, Facebook) --}}
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="MWLA - Sistem Evaluasi Beban Kerja Mental Mahasiswa (NASA-TLX)">
+    <meta property="og:description" content="Evaluasi proses pembelajaran berkelanjutan melalui pengukuran beban kerja mental mahasiswa secara spesifik menggunakan metode NASA-TLX.">
+    <meta property="og:url" content="{{ url('/') }}">
+    <meta property="og:image" content="{{ asset('images/og-preview.jpg') }}">
+
+    {{-- Twitter / X Card --}}
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="MWLA - Sistem Evaluasi Beban Kerja Mental Mahasiswa (NASA-TLX)">
+    <meta name="twitter:description" content="Evaluasi proses pembelajaran berkelanjutan melalui pengukuran beban kerja mental mahasiswa secara spesifik menggunakan metode NASA-TLX.">
+    <meta name="twitter:image" content="{{ asset('images/og-preview.jpg') }}">
 </head>
 <body class="bg-white text-gray-950 antialiased selection:bg-blue-100 selection:text-blue-900 min-h-screen flex flex-col justify-between">
 
