@@ -40,6 +40,11 @@ class Assessment extends Model
         return $this->belongsTo(Member::class, 'member_id', 'id');
     }
 
+    public function assessment_feedbacks()
+    {
+        return $this->hasMany(AssessmentFeedback::class, 'assessment_id', 'id');
+    }
+
     /**
      * Mengambil matriks rincian kalkulasi NASA-TLX secara instan
      */

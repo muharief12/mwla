@@ -3,8 +3,10 @@
 namespace App\Filament\Student\Resources\Assessments\Schemas;
 
 use App\Models\Member;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Radio;
+use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Slider;
 use Filament\Forms\Components\Slider\Enums\PipsMode;
@@ -171,6 +173,40 @@ class AssessmentForm
                                     )->tooltips()
                                     ->step(5)->default(50)->required(),
                             ]),
+                        ]),
+                    // STEP 4: Assessment Feedback
+                    Wizard\Step::make('Feedback Penilaian')
+                        ->description('Berikan feedback penilaian terhadap sistem pembelajaran yang telah diberikan')
+                        ->icon('heroicon-m-clipboard-document-list')
+                        ->schema([
+                            Repeater::make('assessment_feedbacks')
+                                ->relationship()
+                                ->label('Masukan Perbaikan')
+                                ->schema([
+                                    Select::make('aspect')
+                                        ->label('Aspek')
+                                        ->options([
+                                            'man' => 'Man - Dosen Pengampu dalam mendampingi pembelajaran',
+                                            'machine' => 'Machine - Alat pendukung pembelajaran yang digunakan',
+                                            'method' => 'Method - Metode pembelajaran yang digunakan',
+                                            'money' => 'Money - Biaya yang dibutuhkan dalam mengikuti proses pembelajaran',
+                                            'material' => 'material - Materi yang disediakan dalam mengikuti proses pembelajaran',
+                                            'information' => 'information - Informasi pelaksanaan pembelajaran',
+                                            'environtment' => 'environtment - Kualitas lingkungan selama proses pembelajaran'
+                                        ])
+                                        ->required(),
+                                    TextInput::make('note')->label('Catatan Masukan')->required(),
+                                    FileUpload::make('evidence')
+                                        ->label('Bukti dukung')
+                                        ->helperText(new HtmlString(
+                                            '<span style="color: #dc2626;">Opsional, tetapi disarankan untuk dilampirkan dalam meningkatkan kredibilitas laporan keluhan</span>'
+                                        ))
+                                        ->disk('public')
+                                        ->directory('af_evidences')
+                                        ->nullable()
+                                ])
+                                ->columns(1)
+                                ->defaultItems(1)
                         ]),
                 ])
                     ->columnSpanFull()
